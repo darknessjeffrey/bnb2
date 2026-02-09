@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحلل المالي الذكي </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+    <div id="splash-screen">
+        <div class="splash-content">
+            <h1>نظام التحليل المالي</h1>
+            <p id="splash-dynamic-text">جارِ فحص الأنظمة المالية...</p>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <div class="fab-container">
+        <button class="circle-btn" onclick="toggleTheme()" title="الوضع الليلي"><i class="fas fa-adjust"></i></button>
+        <button class="circle-btn" onclick="toggleLang()" id="lang-btn">EN</button>
+        <button class="circle-btn" onclick="openModal('calc-modal')" style="background:#10b981"><i class="fas fa-calculator"></i></button>
+        <button class="circle-btn" onclick="openModal('about-modal')" style="background:#f59e0b"><i class="fas fa-users"></i></button>
+    </div>
+
+    <main class="container">
+        <section class="card">
+            <h2 id="t-input">📊 مدخلات البيانات</h2>
+            <div class="grid-inputs">
+                <div class="input-group">
+                    <label id="l-fixed">التكاليف الثابتة</label>
+                    <input type="number" id="fixed-costs" placeholder="مثال: 5000">
+                </div>
+                <div class="input-group">
+                    <label id="l-price">سعر بيع الوحدة</label>
+                    <input type="number" id="selling-price" placeholder="مثال: 50">
+                </div>
+                <div class="input-group">
+                    <label id="l-variable">التكاليف المتغيرة للوحدة</label>
+                    <input type="number" id="variable-costs" placeholder="مثال: 30">
+                </div>
+                <div class="input-group">
+                    <label id="l-target">الربح المستهدف</label>
+                    <input type="number" id="target-profit" placeholder="0.00">
+                </div>
+                <div class="input-group">
+                    <label id="l-curr">العملة</label>
+                    <select id="currency">
+                        <option value="EGP">جنيه مصري (EGP)</option>
+                        <option value="USD">دولار أمريكي ($)</option>
+                        <option value="EUR">يورو (€)</option>
+                        <option value="SAR">ريال سعودي (SAR)</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-calc" onclick="calculate()" id="b-calc">تحليل النتائج</button>
+        </section>
+
+        <section id="results" class="card" style="display:none;">
+            <div class="results-header">
+                <h2 id="t-report">📑 التقرير المالي</h2>
+                <button onclick="window.print()" class="print-btn"><i class="fas fa-print"></i></button>
+            </div>
+            <div class="results-grid">
+                <div class="res-box"><span id="r-cm">هامش المساهمة</span><strong id="res-cm">0</strong></div>
+                <div class="res-box"><span id="r-bep-u">نقطة التعادل (وحدات)</span><strong id="res-bep-units">0</strong></div>
+                <div class="res-box"><span id="r-bep-v">إيرادات التعادل</span><strong id="res-bep-value">0</strong></div>
+                <div class="res-box highlight"><span id="r-target">للمبيعات المستهدفة</span><strong id="res-target-sales">0</strong></div>
+            </div>
+            <div class="advice-box">
+                <h3 id="t-advice">💡 النصيحة المالية:</h3>
+                <p id="financial-advice"></p>
+            </div>
+        </section>
+
+        <section class="card concepts">
+            <h2 id="t-concepts">📖 دليل المفاهيم المالية</h2>
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <h4 id="h1">نقطة التعادل</h4>
+                    <p id="p1">المرحلة التي لا تحقق فيها الشركة ربحاً أو خسارة، حيث تتساوى الإيرادات مع التكاليف.</p>
+                </div>
+                <div class="concept-card">
+                    <h4 id="h2">هامش المساهمة</h4>
+                    <p id="p2">الربح المتبقي من الوحدة بعد خصم التكاليف المتغيرة، ويستخدم لتغطية التكاليف الثابتة.</p>
+                </div>
+                <div class="concept-card">
+                    <h4 id="h3">التكاليف الثابتة</h4>
+                    <p id="p3">مبالغ تدفع دورياً بغض النظر عن حجم الإنتاج مثل الإيجار والرواتب.</p>
+                </div>
+                <div class="concept-card">
+                    <h4 id="h4">التكاليف المتغيرة</h4>
+                    <p id="p4">تكاليف مرتبطة مباشرة بعدد الوحدات المنتجة مثل الخامات والطاقة.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="calc-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('calc-modal')">&times;</span>
+            <div class="calc-screen" id="display">0</div>
+            <div class="calc-btns">
+                <button onclick="clearCalc()" style="color:#ff4757">C</button>
+                <button onclick="inputCalc('/')" class="btn-op">/</button>
+                <button onclick="inputCalc('*')" class="btn-op">*</button>
+                <button onclick="backspace()"><i class="fas fa-backspace"></i></button>
+                <button onclick="inputCalc('7')">7</button><button onclick="inputCalc('8')">8</button><button onclick="inputCalc('9')">9</button>
+                <button onclick="inputCalc('-')" class="btn-op">-</button>
+                <button onclick="inputCalc('4')">4</button><button onclick="inputCalc('5')">5</button><button onclick="inputCalc('6')">6</button>
+                <button onclick="inputCalc('+')" class="btn-op">+</button>
+                <button onclick="inputCalc('1')">1</button><button onclick="inputCalc('2')">2</button><button onclick="inputCalc('3')">3</button>
+                <button onclick="solveCalc()" class="btn-op" style="grid-row: span 2; background:#10b981 !important">=</button>
+                <button onclick="inputCalc('0')" style="grid-column: span 2">0</button><button onclick="inputCalc('.')">.</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="about-modal" class="modal">
+        <div class="modal-content about-glass">
+            <span class="close" onclick="closeModal('about-modal')">&times;</span>
+            <div class="about-header">
+                <i class="fas fa-university fa-3x" style="color:var(--primary)"></i>
+                <h2 style="margin-top:10px">مشروع/نظام تحليل نقطه التعادل لتقييم جدوى مشروع انتاج صغير</h2>
+                <p>معهد الدلتا العالي لنظم المعلومات الإدارية والمحاسبية</p>
+            </div>
+            <div class="supervisors">
+                <p><strong>دكتور المادة:</strong>د/ علي المتولي </p>
+                <p><strong>المعيدة:</strong> م/ اسراء الشحات العدوي</p>
+            </div>
+            <p><strong>فريق العمل (20 طالب):</strong></p>
+            <div class="student-grid" id="s-list"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>تم تطويره بواسطة الفريق  🚀</p>
+        <p>© 2026 - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+:root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --primary: #4f46e5;
+    --accent: #10b981;
+    --border: #e2e8f0;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.dark-theme {
+    --bg: #0b0f19;
+    --card: #161b22;
+    --text: #f8fafc;
+    --primary: #6366f1;
+    --border: #30363d;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+
+/* Splash Screen */
+#splash-screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #4f46e5; color: white; display: flex;
+    justify-content: center; align-items: center; z-index: 9999;
+}
+.loader { border: 4px solid rgba(255,255,255,0.2); border-top: 4px solid #fff; border-radius: 50%; width: 40px; height: 40px; animation: spin 0.8s linear infinite; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Floating Buttons */
+.fab-container { position: fixed; top: 25px; right: 25px; display: flex; flex-direction: column; gap: 12px; z-index: 1000; }
+.circle-btn { width: 55px; height: 55px; border-radius: 50%; border: none; background: var(--primary); color: white; font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow); }
+.circle-btn:hover { transform: translateY(-5px) scale(1.1); }
+
+/* Main Layout */
+.container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+.card { background: var(--card); border-radius: 16px; padding: 25px; box-shadow: var(--shadow); margin-bottom: 25px; border: 1px solid var(--border); }
+.grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.input-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.85rem; }
+input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); }
+
+.btn-calc { width: 100%; padding: 16px; background: var(--primary); border: none; color: white; border-radius: 12px; font-weight: 600; cursor: pointer; margin-top: 20px; font-size: 1rem; }
+
+/* Results */
+.results-header { display: flex; justify-content: space-between; align-items: center; }
+.results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 15px; }
+.res-box { padding: 15px; background: var(--bg); border-radius: 12px; text-align: center; border: 1px dotted var(--border); }
+.res-box strong { display: block; font-size: 1.3rem; color: var(--accent); margin-top: 8px; }
+.highlight { border: 1px solid var(--primary); background: rgba(79, 70, 229, 0.05); }
+
+/* Modal & Calculator */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; backdrop-filter: blur(4px); }
+.modal-content { background: var(--card); margin: 5% auto; padding: 20px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; }
+.calc-screen { background: #1e293b; color: #10b981; padding: 20px; text-align: right; font-size: 1.8rem; border-radius: 12px; margin-bottom: 12px; }
+.calc-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.calc-btns button { padding: 18px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; background: var(--bg); color: var(--text); }
+.btn-op { background: var(--primary) !important; color: white !important; }
+
+/* About Style */
+.about-glass { border: 2px solid var(--primary);}
+.student-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 500px; overflow-y: auto; padding-right: 5px; }
+.student-item { background: var(--bg); padding: 8px; border-radius: 6px; font-size: 0.8rem; border: 1px solid var(--border); }
+
+footer { text-align: center; padding: 30px; opacity: 0.7; margin-top: 40px; }
+
+@media print { .fab-container, .btn-calc, .concepts, footer, .close { display: none !important; } }
